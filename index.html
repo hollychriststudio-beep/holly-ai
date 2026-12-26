@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>HOLLY AI | Intelligence artificielle</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #d4af37;
+  --gold-light: #f5d778;
+  --black: #080808;
+  --panel: #111111;
+  --text: #f5f5f5;
+  --muted: #999;
+}
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 1000px;
+  margin: auto;
+}
+
+header {
+  height: 72px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #29230f;
+  background: #0b0b0b;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logo {
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--gold);
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.brand h1 {
+  font-size: 19px;
+  letter-spacing: 2px;
+  color: var(--gold-light);
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+.new-chat {
+  background: transparent;
+  border: 1px solid #806a2c;
+  color: var(--gold-light);
+  border-radius: 9px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 25px 16px;
+  scroll-behavior: smooth;
+}
+
+.welcome {
+  text-align: center;
+  margin: 12vh auto 35px;
+  max-width: 500px;
+}
+
+.welcome-logo {
+  width: 75px;
+  height: 75px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 23px;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+  font-weight: bold;
+  margin: auto auto 20px;
+  box-shadow: 0 0 30px #d4af3720;
+}
+
+.welcome h2 {
+  color: var(--gold-light);
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  max-width: 760px;
+  margin: auto;
+}
+
+.message {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.avatar {
+  width: 31px;
+  height: 31px;
+  min-width: 31px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #211b0b;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.bubble {
+  max-width: 82%;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: #171717;
+  border: 1px solid #292929;
+  line-height: 1.6;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.user .bubble {
+  background: #29200c;
+  border-color: #725d27;
+}
+
+.typing {
+  color: var(--gold);
+  font-size: 13px;
+  padding: 10px;
+}
+
+footer {
+  padding: 13px 15px 17px;
+  border-top: 1px solid #29230f;
+  background: #0b0b0b;
+}
+
+.input-area {
+  display: flex;
+  gap: 9px;
+  max-width: 760px;
+  margin: auto;
+  background: #171717;
+  border: 1px solid #4b3d1c;
+  border-radius: 15px;
+  padding: 7px;
+  align-items: flex-end;
+}
+
+textarea {
+  flex: 1;
+  resize: none;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  padding: 11px 8px;
+  font-family: inherit;
+  font-size: 14px;
+  max-height: 120px;
+}
+
+textarea::placeholder {
+  color: #777;
+}
+
+.send {
+  background: linear-gradient(135deg, #f0d477, #a77d19);
+  color: #111;
+  border: none;
+  border-radius: 11px;
+  padding: 12px 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.send:disabled {
+  opacity: .5;
+}
+
+.disclaimer {
+  text-align: center;
+  color: #666;
+  font-size: 10px;
+  margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+  header { height: 65px; }
+  .brand h1 { font-size: 16px; }
+  .new-chat { font-size: 11px; padding: 9px; }
+  .welcome h2 { font-size: 23px; }
+  main { padding: 20px 12px; }
+  .bubble { font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="brand">
+    <div class="logo">H</div>
+    <div>
+      <h1>HOLLY AI</h1>
+      <small>INTELLIGENCE ARTIFICIELLE</small>
+    </div>
+  </div>
+
+  <button class="new-chat" id="newChat">＋ Nouveau chat</button>
+</header>
+
+<main id="chat">
+  <section class="welcome" id="welcome">
+    <div class="welcome-logo">H</div>
+    <h2>Bienvenue sur HOLLY AI</h2>
+    <p>
+      Votre assistant intelligent.<br>
+      Posez vos questions, partagez vos idées
+      et commencez une conversation.
+    </p>
+  </section>
+
+  <div class="messages" id="messages"></div>
+</main>
+
+<footer>
+  <div class="input-area">
+    <textarea id="input"
+      rows="1"
+      placeholder="Écris ton message à HOLLY AI..."></textarea>
+    <button class="send" id="send">➤</button>
+  </div>
+  <div class="disclaimer">
+    HOLLY AI · Créé par Hollychrist
+  </div>
+</footer>
+
+</div>
+
+<script>
+const API_URL =
+"https://holly-ai-brain.hollychriststudio.workers.dev/";
+
+const input = document.getElementById("input");
+const send = document.getElementById("send");
+const messages = document.getElementById("messages");
+const welcome = document.getElementById("welcome");
+const chat = document.getElementById("chat");
+
+let history = [];
+let busy = false;
+
+function addMessage(text, role) {
+  welcome.style.display = "none";
+
+  const row = document.createElement("div");
+  row.className = "message " + role;
+
+  if (role === "model") {
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "H";
+    row.appendChild(avatar);
+  }
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text;
+
+  row.appendChild(bubble);
+
+  messages.appendChild(row);
+  chat.scrollTop = chat.scrollHeight;
+
+  return bubble;
+}
+
+async function sendMessage() {
+  const message = input.value.trim();
+
+  if (!message || busy) return;
+
+  busy = true;
+  send.disabled = true;
+
+  input.value = "";
+  input.style.height = "auto";
+
+  addMessage(message, "user");
+
+  const previousHistory = [...history];
+
+  const loading = addMessage("HOLLY AI réfléchit...", "model");
+  loading.classList.add("typing");
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: message,
+        history: previousHistory
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.answer) {
+      throw new Error(data.details || data.error || "Erreur de connexion.");
+    }
+
+    loading.textContent = data.answer;
+    loading.classList.remove("typing");
+
+    history.push(
+      { role: "user", text: message },
+      { role: "model", text: data.answer }
+    );
+
+    if (history.length > 20) {
+      history = history.slice(-20);
+    }
+
+  } catch (error) {
+    loading.textContent =
+      "Impossible de contacter HOLLY AI : " + error.message;
+    loading.classList.remove("typing");
+  }
+
+  busy = false;
+  send.disabled = false;
+  chat.scrollTop = chat.scrollHeight;
+  input.focus();
+}
+
+send.addEventListener("click", sendMessage);
+
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+});
+
+input.addEventListener("input", () => {
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, 120) + "px";
+});
+
+document.getElementById("newChat").addEventListener("click", () => {
+  history = [];
+  messages.innerHTML = "";
+  welcome.style.display = "block";
+  input.value = "";
+  input.focus();
+});
+</script>
+
+</body>
+</html>
