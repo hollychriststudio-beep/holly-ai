@@ -379,7 +379,9 @@ async function sendMessage() {
 
     loading.innerHTML= formatText(data.answer);
     loading.classList.remove("typing");
-
+if (data.image) {
+  loading.innerHTML += '<br><img src="' + data.image + '" style="max-width:100%;border-radius:12px;margin-top:8px">';
+  }
     history.push(
       { role: "user", text: message },
       { role: "model", text: data.answer }
