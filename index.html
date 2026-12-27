@@ -307,7 +307,15 @@ const chat = document.getElementById("chat");
 
 let history = [];
 let busy = false;
-
+function formatText(t) {
+  return t
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/^### (.*)$/gm, "<h3>$1</h3>")
+    .replace(/^## (.*)$/gm, "<h2>$1</h2>")
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\n/g, "<br>");
+}
 function addMessage(text, role) {
   welcome.style.display = "none";
 
@@ -323,7 +331,7 @@ function addMessage(text, role) {
 
   const bubble = document.createElement("div");
   bubble.className = "bubble";
-  bubble.textContent = text;
+  bubble.innerHTML= formatText(text);
 
   row.appendChild(bubble);
 
