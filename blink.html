@@ -6,31 +6,72 @@
 <title>Blink</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:#000;color:#fff;overflow:hidden}
-#feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory}
-.v{height:100dvh;scroll-snap-align:start;position:relative}
+#top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:24px;padding:15px;background:linear-gradient(#0009,transparent)}
+#top span{opacity:.7;font-weight:bold}
+#top b{font-size:21px}
+#top b i{font-style:normal;color:#25f4ee}
+#feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.v{height:100dvh;scroll-snap-align:start;position:relative;background:#111}
 video{width:100%;height:100%;object-fit:cover}
-.cap{position:absolute;left:14px;bottom:90px;font-weight:bold;text-shadow:0 1px 4px #000}
-.heart{position:absolute;right:14px;bottom:110px;background:none;border:0;font-size:34px}
-nav{position:fixed;bottom:0;left:0;right:0;height:64px;background:#111;display:flex;justify-content:space-around;align-items:center}
-nav button{background:none;border:0;color:#fff;font-size:15px}
-#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9}
-.box{background:#1a1a1a;margin:18vh 20px;padding:22px;border-radius:16px}
-input{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #444;background:#000;color:#fff}
-.go{width:100%;padding:13px;margin-top:8px;border:0;border-radius:10px;background:#fe2c55;color:#fff;font-weight:bold}
-.alt{background:#333}
+.shade{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,#000d)}
+.cap{position:absolute;left:14px;right:92px;bottom:88px}
+.cap b{font-size:18px}
+.cap .bdg{color:#25f4ee}
+.cap p{margin-top:5px;font-size:15px;line-height:1.35}
+.cap .mus{margin-top:7px;font-size:13px;opacity:.9}
+.acts{position:absolute;right:10px;bottom:96px;display:flex;flex-direction:column;align-items:center;gap:19px;text-align:center}
+.ava{width:50px;height:50px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#25f4ee,#fe2c55);display:flex;align-items:center;justify-content:center;font-size:22px;position:relative}
+.ava em{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);background:#fe2c55;color:#fff;width:19px;height:19px;border-radius:50%;font-style:normal;font-size:14px;line-height:19px}
+.acts button{background:none;border:0;font-size:35px;filter:drop-shadow(0 2px 5px #000)}
+.acts small{display:block;font-size:12px;font-weight:bold;margin-top:2px}
+.disc{width:42px;height:42px;border-radius:50%;background:conic-gradient(#222,#555,#222,#555,#222);display:flex;align-items:center;justify-content:center;font-size:17px;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.prog{position:absolute;left:0;bottom:66px;height:3px;background:#ffffff33;width:100%}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#25f4ee,#fe2c55)}
+nav{position:fixed;bottom:0;left:0;right:0;height:66px;background:#000;border-top:1px solid #1c1c1c;display:flex;justify-content:space-around;align-items:center;z-index:5}
+nav button{background:none;border:0;color:#fff;font-size:21px}
+nav small{display:block;font-size:10px;margin-top:2px}
+.plus{background:linear-gradient(90deg,#25f4ee 0 18%,#fff 18% 82%,#fe2c55 82%);color:#000;border-radius:9px;padding:1px 14px;font-size:23px!important;font-weight:bold}
+.bolt{position:absolute;font-size:110px;pointer-events:none;transform:translate(-50%,-50%) scale(.4);opacity:0;z-index:4;filter:drop-shadow(0 0 22px #25f4ee)}
+.bolt.go{animation:zap .7s ease-out}
+@keyframes zap{30%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(-8deg)}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
+.page{display:none;position:fixed;inset:0;background:#000;z-index:9;padding:18px;overflow-y:auto}
+.page h2{font-size:26px;margin-bottom:14px}
+.box{background:#161616;margin:14vh 2px;padding:26px 22px;border-radius:20px;text-align:center}
+input{width:100%;padding:14px;margin:7px 0;border-radius:12px;border:1px solid #333;background:#000;color:#fff;font-size:16px}
+.go{width:100%;padding:14px;margin-top:9px;border:0;border-radius:12px;background:#fe2c55;color:#fff;font-weight:bold;font-size:16px}
+.alt{background:#2a2a2a}
+#msg{margin-top:12px;color:#25f4ee}
+.res{display:flex;gap:13px;align-items:center;padding:13px 4px;border-bottom:1px solid #1c1c1c}
+.res img{width:58px;height:78px;object-fit:cover;border-radius:10px}
+.res b{font-size:16px}
+.res p{opacity:.75;font-size:14px;margin-top:3px}
+.x{float:right;background:#222;border:0;color:#fff;width:36px;height:36px;border-radius:50%;font-size:17px}
+#toast{display:none;position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#222;padding:12px 20px;border-radius:30px;z-index:20;font-weight:bold}
 </style>
 </head>
 <body>
+<div id="top"><span>Suivis</span><b><i>⚡</i>Blink</b><span>Pour toi</span></div>
 <div id="feed"></div>
 <nav>
-<button>Accueil</button>
-<button onclick="openP()">Profil</button>
+<button onclick="home()">🏠<small>Accueil</small></button>
+<button onclick="openS()">🔍<small>Chercher</small></button>
+<button class="plus">+</button>
+<button>💬<small>Messages</small></button>
+<button onclick="openP()">👤<small>Profil</small></button>
 </nav>
-<div id="modal">
+<div id="search" class="page">
+<button class="x" onclick="closeS()">✕</button>
+<h2>Chercher</h2>
+<input id="q" placeholder="Mot, compte, #hashtag..." oninput="doSearch()">
+<div id="results"></div>
+</div>
+<div id="modal" class="page" style="background:rgba(0,0,0,.88)">
 <div class="box">
-<h2>Blink</h2>
+<h2>⚡ Blink</h2>
 <input id="em" type="email" placeholder="Email">
 <input id="pw" type="password" placeholder="Mot de passe">
 <button class="go" onclick="login()">Se connecter</button>
@@ -39,38 +80,25 @@ input{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #
 <p id="msg"></p>
 </div>
 </div>
+<div id="toast"></div>
 <script>
 window.supabase=window.supabase||{createClient:function(){return null}};
 const sb=window.supabase.createClient("https://bxahsoqjobxwcmueyrdw.supabase.co","sb_publishable_Wz_ZSMCf4VU2MtiPl9Rz9g_qkSdc0Vv");
+const base="https://storage.googleapis.com/gtv-videos-bucket/sample/";
 const list=[
-["https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4","@blink - Bienvenue"],
-["https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4","@blink - Video 2"],
-["https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4","@blink - Video 3"],
-["https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4","@blink - Video 4"]
+[base+"ForBiggerBlazes.mp4","hollychrist","Bienvenue sur Blink, on construit en direct 👑 #blink #goma","128K","3.2K","12K"],
+[base+"ForBiggerEscapes.mp4","blink","Glisse vers le haut, double-touche pour l'eclair ⚡","84K","1.9K","5.4K"],
+[base+"ForBiggerFun.mp4","hollychrist","Un vrai APK arrive bientot 📱 #empire","256K","8.4K","31K"],
+[base+"ForBiggerJoyrides.mp4","blink","Touche la video pour activer le son 🔊","61K","940","2.1K"]
 ];
 const feed=document.getElementById("feed");
-list.forEach(function(x){
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},2200)}
+function home(){feed.scrollTo({top:0,behavior:"smooth"});toast("🏠 Accueil")}
+async function shareIt(user,txt){
+const data={title:"Blink",text:"⚡ @"+user+" sur Blink : "+txt,url:location.href};
+if(navigator.share){try{await navigator.share(data)}catch(e){}}
+else{try{await navigator.clipboard.writeText(data.text+" "+data.url);toast("Lien copie ✔")}catch(e){toast("Partage impossible")}}
+}
+list.forEach(function(x,i){
 const d=document.createElement("div");d.className="v";
-d.innerHTML='<video src="'+x[0]+'" loop muted playsinline></video><div class="cap">'+x[1]+'</div><button class="heart">🤍</button>';
-d.querySelector("video").onclick=function(){this.muted=!this.muted};
-d.querySelector(".heart").onclick=function(){this.textContent=this.textContent=="❤️"?"🤍":"❤️"};
-feed.appendChild(d);
-});
-const obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.play()}else{e.target.pause()}})},{threshold:.6});
-document.querySelectorAll("video").forEach(function(v){obs.observe(v)});
-function openP(){document.getElementById("modal").style.display="block"}
-function closeP(){document.getElementById("modal").style.display="none"}
-function say(t){document.getElementById("msg").textContent=t}
-async function signup(){
-if(!sb){say("Chargement, reessaie");return}
-const r=await sb.auth.signUp({email:em.value,password:pw.value});
-say(r.error?r.error.message:"Compte cree, connecte-toi");
-}
-async function login(){
-if(!sb){say("Chargement, reessaie");return}
-const r=await sb.auth.signInWithPassword({email:em.value,password:pw.value});
-say(r.error?r.error.message:"Connecte, bienvenue sur Blink");
-}
-</script>
-</body>
-</html>
+d.innerHTML='<video src="'+x[0]+'" poster="https://picsum.photos/seed/blink'+i+'/720/1280" loop muted playsinline preload="metadata"></video><div class="shade"></div><div class="cap"><b>@'+x[1]+' <span class="bdg">✔</span></b><p>'+x[2]+'</p><p class="mus">🎵 son original - '+x[1]+'</p></div><div class="acts"><div class="ava">⚡<em>+</em></div><button class="h">🤍<small>'+x[3]+'</small></button><button>💬<small>'+x[4]+'</small></button><button>⭐
