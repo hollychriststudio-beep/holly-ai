@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 <title>HOLLY AI | Intelligence artificielle</title>
+  <link rel="manifest" href="manifest.json">
+<link rel="icon" href="IMG-20261227-WA5560.jpg">
+<link rel="apple-touch-icon" href="IMG-20261227-WA5560.jpg">
 
 <style>
 * {
@@ -412,6 +415,10 @@ document.getElementById("newChat").addEventListener("click", () => {
   input.focus();
 });
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
 </body>
 </html>
