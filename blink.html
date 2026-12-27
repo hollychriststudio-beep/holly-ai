@@ -2,150 +2,75 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Blink</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
-input{-webkit-user-select:text!important;user-select:text!important}
-body{font-family:system-ui,Arial,sans-serif;background:#000;color:#fff;height:100dvh;overflow:hidden}
-#feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
-#feed::-webkit-scrollbar{display:none}
-.video{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;background:#111}
-.video video{width:100%;height:100%;object-fit:cover}
-.shade{position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.75))}
-header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
-.logo{font-size:24px;font-weight:900}
-.logo span{background:linear-gradient(90deg,#3b82f6,#a855f7,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tabs{display:flex;gap:18px;font-weight:700;color:#ccc}
-.tabs .active{color:#fff;border-bottom:3px solid #ec4899;padding-bottom:3px}
-.clins{background:rgba(0,0,0,.45);border:1px solid #444;padding:7px 12px;border-radius:20px;font-weight:700;font-size:14px}
-.actions{position:absolute;right:12px;bottom:110px;display:flex;flex-direction:column;gap:20px;align-items:center;z-index:5}
-.act{text-align:center;font-size:13px;font-weight:700}
-.act button{width:52px;height:52px;border-radius:50%;border:none;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
-.act svg{width:27px;height:27px;fill:#fff}
-.act.liked svg{fill:#ec4899}
-.avatar{width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#3b82f6,#a855f7,#ec4899);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
-.info{position:absolute;left:14px;right:86px;bottom:104px;z-index:5}
-.info b{font-size:18px}
-.info p{margin-top:6px;line-height:1.45}
-.tags{color:#93c5fd}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:space-around;align-items:center;padding:10px 6px calc(10px + env(safe-area-inset-bottom));background:rgba(0,0,0,.92);border-top:1px solid #222}
-nav button{background:none;border:none;color:#aaa;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav button svg{width:25px;height:25px;fill:currentColor}
-nav .active{color:#fff}
-#create{width:54px;height:38px;border-radius:12px;background:linear-gradient(90deg,#3b82f6,#a855f7,#ec4899);color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center}
-#sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:none;align-items:flex-end}
-#sheet.open{display:flex}
-.panel{background:#121218;width:100%;border-radius:24px 24px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
-.panel h2{font-size:24px;margin-bottom:4px}
-.panel .sub{color:#aaa;margin-bottom:18px}
-.panel input{width:100%;background:#1d1d26;border:1px solid #333;color:#fff;border-radius:14px;padding:15px;font-size:16px;margin-bottom:12px;outline:none}
-.btn{width:100%;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:800;margin-top:6px}
-.btn-main{background:linear-gradient(90deg,#3b82f6,#a855f7,#ec4899);color:#fff}
-.btn-ghost{background:#1d1d26;color:#fff}
-#msg{color:#f9a8d4;min-height:22px;margin-top:12px;text-align:center;font-weight:600}
-.close{float:right;background:#1d1d26;border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px}
-.bigavatar{width:84px;height:84px;border-radius:50%;margin:6px auto 12px;background:linear-gradient(135deg,#3b82f6,#a855f7,#ec4899);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900}
-.center{text-align:center}
-.stats{display:flex;justify-content:space-around;margin:18px 0;text-align:center}
-.stats b{font-size:19px;display:block}
-.stats span{color:#aaa;font-size:13px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#000;color:#fff;overflow:hidden}
+#feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory}
+.v{height:100dvh;scroll-snap-align:start;position:relative}
+video{width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:14px;bottom:90px;font-weight:bold;text-shadow:0 1px 4px #000}
+.heart{position:absolute;right:14px;bottom:110px;background:none;border:0;font-size:34px}
+nav{position:fixed;bottom:0;left:0;right:0;height:64px;background:#111;display:flex;justify-content:space-around;align-items:center}
+nav button{background:none;border:0;color:#fff;font-size:15px}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9}
+.box{background:#1a1a1a;margin:18vh 20px;padding:22px;border-radius:16px}
+input{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #444;background:#000;color:#fff}
+.go{width:100%;padding:13px;margin-top:8px;border:0;border-radius:10px;background:#fe2c55;color:#fff;font-weight:bold}
+.alt{background:#333}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">Bl<span>ink</span></div>
-<div class="tabs"><span>Suivis</span><span class="active">Pour toi</span></div>
-<div class="clins">👁️ 250</div>
-</header>
 <div id="feed"></div>
 <nav>
-<button class="active"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Accueil</button>
-<button><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.9 5.1-2.3 5.6-5.5 2.2 2.3-5.6z"/></svg>Découvrir</button>
-<button id="create">+</button>
-<button><svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2z"/></svg>Messages</button>
-<button id="profileBtn"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6z"/></svg>Profil</button>
+<button>Accueil</button>
+<button onclick="openP()">Profil</button>
 </nav>
-<div id="sheet"><div class="panel" id="panel"></div></div>
+<div id="modal">
+<div class="box">
+<h2>Blink</h2>
+<input id="em" type="email" placeholder="Email">
+<input id="pw" type="password" placeholder="Mot de passe">
+<button class="go" onclick="login()">Se connecter</button>
+<button class="go alt" onclick="signup()">Creer un compte</button>
+<button class="go alt" onclick="closeP()">Fermer</button>
+<p id="msg"></p>
+</div>
+</div>
 <script>
-  window.supabase=window.supabase||{createClient:function(){return null}};
+window.supabase=window.supabase||{createClient:function(){return null}};
 const sb=window.supabase.createClient("https://bxahsoqjobxwcmueyrdw.supabase.co","sb_publishable_Wz_ZSMCf4VU2MtiPl9Rz9g_qkSdc0Vv");
-const videos=[
-{src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",user:"@hollychrist",text:"Bienvenue sur Blink, le réseau né au Congo 🇨🇩",tags:"#blink #congo #goma",likes:"12,4 k",comments:"348"},
-{src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",user:"@createur.rdc",text:"En un clin d'œil, tu passes à la vidéo suivante 👁️",tags:"#clins #eclats",likes:"8,1 k",comments:"129"},
-{src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",user:"@blink.officiel",text:"Ici les créateurs gagnent des Clins et des Éclats ✨",tags:"#createurs #afrique",likes:"25,7 k",comments:"902"},
-{src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",user:"@boss",text:"Prototype numéro 1, construit cette nuit 🌙",tags:"#prototype #chantier",likes:"1,2 k",comments:"57"}
+const list=[
+["https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4","@blink - Bienvenue"],
+["https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4","@blink - Video 2"],
+["https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4","@blink - Video 3"],
+["https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4","@blink - Video 4"]
 ];
 const feed=document.getElementById("feed");
-const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-10-10C.4 7 2.6 3 6.5 3c2.2 0 4 1.2 5.5 3 1.5-1.8 3.3-3 5.5-3C21.4 3 23.6 7 22 11c-2 4.7-10 10-10 10z"/></svg>';
-const comment='<svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2z"/></svg>';
-const share='<svg viewBox="0 0 24 24"><path d="M13 5V2l8 7-8 7v-3C6 13 3 16 2 20c0-8 4-14 11-15z"/></svg>';
-videos.forEach(function(v){
-const d=document.createElement("section");d.className="video";
-d.innerHTML='<video src="'+v.src+'" loop muted playsinline></video><div class="shade"></div>'+
-'<div class="actions"><div class="avatar">'+v.user[1].toUpperCase()+'</div>'+
-'<div class="act like"><button>'+heart+'</button>'+v.likes+'</div>'+
-'<div class="act"><button>'+comment+'</button>'+v.comments+'</div>'+
-'<div class="act"><button>'+share+'</button>Partager</div></div>'+
-'<div class="info"><b>'+v.user+'</b><p>'+v.text+'</p><p class="tags">'+v.tags+'</p></div>';
+list.forEach(function(x){
+const d=document.createElement("div");d.className="v";
+d.innerHTML='<video src="'+x[0]+'" loop muted playsinline></video><div class="cap">'+x[1]+'</div><button class="heart">🤍</button>';
+d.querySelector("video").onclick=function(){this.muted=!this.muted};
+d.querySelector(".heart").onclick=function(){this.textContent=this.textContent=="❤️"?"🤍":"❤️"};
 feed.appendChild(d);
-d.querySelector(".like button").onclick=function(e){e.currentTarget.parentElement.classList.toggle("liked")};
-d.querySelector("video").onclick=function(e){const vid=e.currentTarget;vid.muted=false;if(vid.paused){vid.play()}else{vid.pause()}};
 });
-const observer=new IntersectionObserver(function(entries){
-entries.forEach(function(en){const vid=en.target.querySelector("video");if(en.isIntersecting){vid.play().catch(function(){})}else{vid.pause()}});
-},{threshold:.65});
-document.querySelectorAll(".video").forEach(function(v){observer.observe(v)});
-const sheet=document.getElementById("sheet");
-const panel=document.getElementById("panel");
-sheet.onclick=function(e){if(e.target===sheet){sheet.classList.remove("open")}};
-function closeSheet(){sheet.classList.remove("open")}
-async function openProfile(){
-sheet.classList.add("open");
-const res=await sb.auth.getSession();
-const user=res.data.session?res.data.session.user:null;
-if(user){
-let name=user.email.split("@")[0];
-if(user.user_metadata&&user.user_metadata.username){name=user.user_metadata.username}
-panel.innerHTML='<button class="close" onclick="closeSheet()">✕</button>'+
-'<div class="bigavatar">'+name[0].toUpperCase()+'</div>'+
-'<h2 class="center">@'+name+'</h2><p class="sub center">'+user.email+'</p>'+
-'<div class="stats"><div><b>0</b><span>Suivis</span></div><div><b>0</b><span>Abonnés</span></div><div><b>250</b><span>Clins 👁️</span></div><div><b>0</b><span>Éclats ✨</span></div></div>'+
-'<button class="btn btn-ghost" id="logout">Se déconnecter</button>';
-document.getElementById("logout").onclick=async function(){await sb.auth.signOut();openProfile()};
-}else{
-panel.innerHTML='<button class="close" onclick="closeSheet()">✕</button>'+
-'<h2>Bienvenue sur Blink 👁️</h2><p class="sub">Crée ton compte, c est gratuit</p>'+
-'<input id="username" placeholder="Nom d utilisateur, ex : hollychrist">'+
-'<input id="email" type="email" placeholder="Email">'+
-'<input id="password" type="password" placeholder="Mot de passe (6 lettres minimum)">'+
-'<button class="btn btn-main" id="signup">Créer mon compte</button>'+
-'<button class="btn btn-ghost" id="login">J ai déjà un compte, me connecter</button>'+
-'<div id="msg"></div>';
-function msg(t){document.getElementById("msg").textContent=t}
-document.getElementById("signup").onclick=async function(){
-const username=document.getElementById("username").value.trim();
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-if(!username||!email||password.length<6){msg("Remplis tout, mot de passe 6 lettres minimum");return}
-msg("Création du compte...");
-const r=await sb.auth.signUp({email:email,password:password,options:{data:[STRIPPED]
-if(r.error){msg(r.error.message);return}
-if(r.data.session){msg("Compte créé 🎉");setTimeout(openProfile,700)}
-else{msg("Compte créé ! Va confirmer dans ton email, puis connecte-toi")}
-};
-document.getElementById("login").onclick=async function(){
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-msg("Connexion...");
-const r=await sb.auth.signInWithPassword({email:email,password:password});
-if(r.error){msg(r.error.message);return}
-openProfile();
-};
+const obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.play()}else{e.target.pause()}})},{threshold:.6});
+document.querySelectorAll("video").forEach(function(v){obs.observe(v)});
+function openP(){document.getElementById("modal").style.display="block"}
+function closeP(){document.getElementById("modal").style.display="none"}
+function say(t){document.getElementById("msg").textContent=t}
+async function signup(){
+if(!sb){say("Chargement, reessaie");return}
+const r=await sb.auth.signUp({email:em.value,password:pw.value});
+say(r.error?r.error.message:"Compte cree, connecte-toi");
 }
+async function login(){
+if(!sb){say("Chargement, reessaie");return}
+const r=await sb.auth.signInWithPassword({email:em.value,password:pw.value});
+say(r.error?r.error.message:"Connecte, bienvenue sur Blink");
 }
-document.getElementById("profileBtn").onclick=openProfile;
 </script>
 </body>
 </html>
