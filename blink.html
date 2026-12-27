@@ -69,6 +69,7 @@ nav .active{color:#fff}
 </nav>
 <div id="sheet"><div class="panel" id="panel"></div></div>
 <script>
+  window.supabase=window.supabase||{createClient:function(){return null}};
 const sb=window.supabase.createClient("https://bxahsoqjobxwcmueyrdw.supabase.co","sb_publishable_Wz_ZSMCf4VU2MtiPl9Rz9g_qkSdc0Vv");
 const videos=[
 {src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",user:"@hollychrist",text:"Bienvenue sur Blink, le réseau né au Congo 🇨🇩",tags:"#blink #congo #goma",likes:"12,4 k",comments:"348"},
