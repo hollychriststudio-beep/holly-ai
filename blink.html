@@ -80,7 +80,7 @@ const feed=document.getElementById("feed");
 const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.3-10-10C.4 7 2.6 3 6.5 3c2.2 0 4 1.2 5.5 3 1.5-1.8 3.3-3 5.5-3C21.4 3 23.6 7 22 11c-2 4.7-10 10-10 10z"/></svg>';
 const comment='<svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2z"/></svg>';
 const share='<svg viewBox="0 0 24 24"><path d="M13 5V2l8 7-8 7v-3C6 13 3 16 2 20c0-8 4-14 11-15z"/></svg>';
-videos.forEach(v=>{
+videos.forEach(function(v){
 const d=document.createElement("section");d.className="video";
 d.innerHTML='<video src="'+v.src+'" loop muted playsinline></video><div class="shade"></div>'+
 '<div class="actions"><div class="avatar">'+v.user[1].toUpperCase()+'</div>'+
@@ -89,56 +89,57 @@ d.innerHTML='<video src="'+v.src+'" loop muted playsinline></video><div class="s
 '<div class="act"><button>'+share+'</button>Partager</div></div>'+
 '<div class="info"><b>'+v.user+'</b><p>'+v.text+'</p><p class="tags">'+v.tags+'</p></div>';
 feed.appendChild(d);
-d.querySelector(".like button").onclick=e=>e.currentTarget.parentElement.classList.toggle("liked");
-d.querySelector("video").onclick=e=>{const vid=e.currentTarget;vid.muted=false;vid.paused?vid.play():vid.pause()};
+d.querySelector(".like button").onclick=function(e){e.currentTarget.parentElement.classList.toggle("liked")};
+d.querySelector("video").onclick=function(e){const vid=e.currentTarget;vid.muted=false;if(vid.paused){vid.play()}else{vid.pause()}};
 });
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(en=>{const vid=en.target.querySelector("video");if(en.isIntersecting){vid.play().catch(()=>{})}else{vid.pause()}});
+const observer=new IntersectionObserver(function(entries){
+entries.forEach(function(en){const vid=en.target.querySelector("video");if(en.isIntersecting){vid.play().catch(function(){})}else{vid.pause()}});
 },{threshold:.65});
-document.querySelectorAll(".video").forEach(v=>observer.observe(v));
-
-const sheet=document.getElementById("sheet"),panel=document.getElementById("panel");
-sheet.onclick=e=>{if(e.target===sheet)sheet.classList.remove("open")};
+document.querySelectorAll(".video").forEach(function(v){observer.observe(v)});
+const sheet=document.getElementById("sheet");
+const panel=document.getElementById("panel");
+sheet.onclick=function(e){if(e.target===sheet){sheet.classList.remove("open")}};
 function closeSheet(){sheet.classList.remove("open")}
 async function openProfile(){
 sheet.classList.add("open");
-const {data}=await sb.auth.getSession();
-const user=data.session?data.session.user:null;
+const res=await sb.auth.getSession();
+const user=res.data.session?res.data.session.user:null;
 if(user){
-const name=(user.user_metadata&&user.user_metadata.username)||user.email.split("@")[0];
+let name=user.email.split("@")[0];
+if(user.user_metadata&&user.user_metadata.username){name=user.user_metadata.username}
 panel.innerHTML='<button class="close" onclick="closeSheet()">✕</button>'+
 '<div class="bigavatar">'+name[0].toUpperCase()+'</div>'+
 '<h2 class="center">@'+name+'</h2><p class="sub center">'+user.email+'</p>'+
 '<div class="stats"><div><b>0</b><span>Suivis</span></div><div><b>0</b><span>Abonnés</span></div><div><b>250</b><span>Clins 👁️</span></div><div><b>0</b><span>Éclats ✨</span></div></div>'+
 '<button class="btn btn-ghost" id="logout">Se déconnecter</button>';
-document.getElementById("logout").onclick=async()=>{await sb.auth.signOut();openProfile()};
+document.getElementById("logout").onclick=async function(){await sb.auth.signOut();openProfile()};
 }else{
 panel.innerHTML='<button class="close" onclick="closeSheet()">✕</button>'+
-'<h2>Bienvenue sur Blink 👁️</h2><p class="sub">Crée ton compte, c\'est gratuit</p>'+
-'<input id="username" placeholder="Nom d\'utilisateur, ex : hollychrist">'+
+'<h2>Bienvenue sur Blink 👁️</h2><p class="sub">Crée ton compte, c est gratuit</p>'+
+'<input id="username" placeholder="Nom d utilisateur, ex : hollychrist">'+
 '<input id="email" type="email" placeholder="Email">'+
 '<input id="password" type="password" placeholder="Mot de passe (6 lettres minimum)">'+
 '<button class="btn btn-main" id="signup">Créer mon compte</button>'+
-'<button class="btn btn-ghost" id="login">J\'ai déjà un compte, me connecter</button>'+
+'<button class="btn btn-ghost" id="login">J ai déjà un compte, me connecter</button>'+
 '<div id="msg"></div>';
-const msg=t=>document.getElementById("msg").textContent=t;
-document.getElementById("signup").onclick=async()=>{
+function msg(t){document.getElementById("msg").textContent=t}
+document.getElementById("signup").onclick=async function(){
 const username=document.getElementById("username").value.trim();
 const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
-if(!username||!email||password.length<6)return msg("Remplis tout, mot de passe 6 lettres minimum");
+if(!username||!email||password.length<6){msg("Remplis tout, mot de passe 6 lettres minimum");return}
 msg("Création du compte...");
-const {data,error}=await sb.auth.signUp({email,password,options:{data:{username}}});
-if(error)return msg(error.message);
-if(data.session){msg("Compte créé 🎉");setTimeout(openProfile,700)}
-else msg("Compte créé ! Va confirmer dans ton email, puis connecte-toi");
+const r=await sb.auth.signUp({email:email,password:password,options:{data:[STRIPPED]
+if(r.error){msg(r.error.message);return}
+if(r.data.session){msg("Compte créé 🎉");setTimeout(openProfile,700)}
+else{msg("Compte créé ! Va confirmer dans ton email, puis connecte-toi")}
 };
-document.getElementById("login").onclick=async()=>{
+document.getElementById("login").onclick=async function(){
 const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
 msg("Connexion...");
-const {error}=await sb.auth.signInWithPassword({email,password});
-if(error)return msg(error.message);
+const r=await sb.auth.signInWithPassword({email:email,password:password});
+if(r.error){msg(r.error.message);return}
 openProfile();
 };
 }
