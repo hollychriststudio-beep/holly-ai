@@ -2,435 +2,98 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>HOLLY AI | Intelligence artificielle</title>
-  <link rel="manifest" href="manifest.json">
-<link rel="icon" href="IMG-20261227-WA5560.jpg">
-<link rel="apple-touch-icon" href="IMG-20261227-WA5560.jpg">
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hollychrist AI</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-:root {
-  --gold: #d4af37;
-  --gold-light: #f5d778;
-  --black: #080808;
-  --panel: #111111;
-  --text: #f5f5f5;
-  --muted: #999;
-}
-
-body {
-  background: var(--black);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  height: 100dvh;
-  overflow: hidden;
-  -webkit-user-select: none;
-user-select: none;
--webkit-touch-callout: none;
-}
-
-.app {
-  display: flex;
-  flex-direction: column;
-  height: 100dvh;
-  max-width: 1000px;
-  margin: auto;
-}
-
-header {
-  height: 72px;
-  padding: 0 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #29230f;
-  background: #0b0b0b;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-.logo {
-  width: 43px;
-  height: 43px;
-  border: 1px solid var(--gold);
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  color: var(--gold);
-  font-weight: bold;
-  font-size: 20px;
-}
-
-.brand h1 {
-  font-size: 19px;
-  letter-spacing: 2px;
-  color: var(--gold-light);
-}
-
-.brand small {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 4px;
-  letter-spacing: 1px;
-}
-
-.new-chat {
-  background: transparent;
-  border: 1px solid #806a2c;
-  color: var(--gold-light);
-  border-radius: 9px;
-  padding: 10px 12px;
-  cursor: pointer;
-}
-
-main {
-  flex: 1;
-  overflow-y: auto;
-  padding: 25px 16px;
-  scroll-behavior: smooth;
-}
-
-.welcome {
-  text-align: center;
-  margin: 12vh auto 35px;
-  max-width: 500px;
-}
-
-.welcome-logo {
-  width: 75px;
-  height: 75px;
-  border: 1px solid var(--gold);
-  color: var(--gold);
-  border-radius: 23px;
-  display: grid;
-  place-items: center;
-  font-size: 35px;
-  font-weight: bold;
-  margin: auto auto 20px;
-  box-shadow: 0 0 30px #d4af3720;
-}
-
-.welcome h2 {
-  color: var(--gold-light);
-  font-size: 26px;
-  margin-bottom: 12px;
-}
-
-.welcome p {
-  color: var(--muted);
-  line-height: 1.6;
-  font-size: 14px;
-}
-
-.messages {
-  display: flex;
-  flex-direction: column;
-  gap: 19px;
-  max-width: 760px;
-  margin: auto;
-}
-
-.message {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-}
-
-.message.user {
-  justify-content: flex-end;
-}
-
-.avatar {
-  width: 31px;
-  height: 31px;
-  min-width: 31px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  background: #211b0b;
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.bubble {
-  max-width: 82%;
-  padding: 13px 15px;
-  border-radius: 14px;
-  background: #171717;
-  border: 1px solid #292929;
-  line-height: 1.6;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-
-.user .bubble {
-  background: #29200c;
-  border-color: #725d27;
-}
-
-.typing {
-  color: var(--gold);
-  font-size: 13px;
-  padding: 10px;
-}
-
-footer {
-  padding: 13px 15px 17px;
-  border-top: 1px solid #29230f;
-  background: #0b0b0b;
-}
-
-.input-area {
-  display: flex;
-  gap: 9px;
-  max-width: 760px;
-  margin: auto;
-  background: #171717;
-  border: 1px solid #4b3d1c;
-  border-radius: 15px;
-  padding: 7px;
-  align-items: flex-end;
-}
-
-textarea {
-  flex: 1;
-  resize: none;
-  background: transparent;
-  color: white;
-  border: none;
-  outline: none;
-  padding: 11px 8px;
-  font-family: inherit;
-  font-size: 14px;
-  max-height: 120px;
-}
-
-textarea::placeholder {
-  color: #777;
-}
-
-.send {
-  background: linear-gradient(135deg, #f0d477, #a77d19);
-  color: #111;
-  border: none;
-  border-radius: 11px;
-  padding: 12px 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.send:disabled {
-  opacity: .5;
-}
-
-.disclaimer {
-  text-align: center;
-  color: #666;
-  font-size: 10px;
-  margin-top: 10px;
-}
-
-@media (max-width: 480px) {
-  header { height: 65px; }
-  .brand h1 { font-size: 16px; }
-  .new-chat { font-size: 11px; padding: 9px; }
-  .welcome h2 { font-size: 23px; }
-  main { padding: 20px 12px; }
-  .bubble { font-size: 13px; }
-}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}
+input,textarea{-webkit-user-select:text!important;user-select:text!important}
+body{font-family:system-ui,Arial,sans-serif;background:#0a0a0a;color:#fff;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #222;background:#111}
+.logo{font-size:20px;font-weight:800;color:#d4af37}
+.logo span{color:#fff}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:1px solid #333;background:#1a1a1a;color:#d4af37;font-size:20px}
+#chat{flex:1;overflow-y:auto;padding:16px}
+#welcome{text-align:center;margin-top:18vh}
+#welcome h1{font-size:34px;color:#d4af37}
+#welcome p{color:#aaa;margin:10px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{padding:10px 14px;border:1px solid #333;border-radius:20px;background:#161616;color:#eee;font-size:14px}
+.msg{max-width:85%;padding:12px 15px;border-radius:20px;margin:10px 0;line-height:1.5;word-wrap:break-word;clear:both}
+.user{background:#d4af37;color:#000;margin-left:auto;border-bottom-right-radius:6px;font-weight:500}
+.ai{background:#1c1c1c;border:1px solid #2a2a2a;margin-right:auto;border-bottom-left-radius:6px}
+.msg img{max-width:100%;border-radius:14px;margin-top:8px;display:block}
+.dl{display:inline-block;margin-top:10px;padding:9px 18px;background:#d4af37;color:#000;border-radius:20px;text-decoration:none;font-weight:700;font-size:14px}
+.typing{color:#d4af37}
+footer{padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#111;border-top:1px solid #222}
+#preview{display:none;margin-bottom:8px;position:relative;width:76px}
+#preview img{width:76px;height:76px;object-fit:cover;border-radius:14px;border:2px solid #d4af37}
+#removeImg{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:none;background:#d4af37;font-weight:bold}
+.bar{display:flex;align-items:flex-end;gap:8px;background:#1c1c1c;border:1px solid #333;border-radius:28px;padding:6px}
+.bar button{width:42px;height:42px;flex:none;border-radius:50%;border:none;font-size:21px;background:#2a2a2a;color:#d4af37}
+#send{background:#d4af37;color:#000;font-weight:bold}
+#input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:16px;padding:10px 2px;resize:none;max-height:110px;font-family:inherit}
 </style>
 </head>
-
 <body>
-<div class="app">
-
 <header>
-  <div class="brand">
-    <div class="logo">H</div>
-    <div>
-      <h1>HOLLY AI</h1>
-      <small>INTELLIGENCE ARTIFICIELLE</small>
-    </div>
-  </div>
-
-  <button class="new-chat" id="newChat">＋ Nouveau chat</button>
+<div class="logo">Hollychrist <span>AI</span></div>
+<button class="iconbtn" id="newChat">✎</button>
 </header>
-
-<main id="chat">
-  <section class="welcome" id="welcome">
-    <div class="welcome-logo">H</div>
-    <h2>Bienvenue sur HOLLY AI</h2>
-    <p>
-      Votre assistant intelligent.<br>
-      Posez vos questions, partagez vos idées
-      et commencez une conversation.
-    </p>
-  </section>
-
-  <div class="messages" id="messages"></div>
-</main>
-
-<footer>
-  <div class="input-area">
-    <textarea id="input"
-      rows="1"
-      placeholder="Écris ton message à HOLLY AI..."></textarea>
-    <button class="send" id="send">➤</button>
-  </div>
-  <div class="disclaimer">
-    HOLLY AI · Créé par Hollychrist
-  </div>
-</footer>
-
+<div id="chat">
+<div id="welcome">
+<h1>Bonjour Boss 👑</h1>
+<p>Je suis Holly, pose-moi une question ou demande une image.</p>
+<div class="chips">
+<button class="chip">Génère une image d'un lion royal</button>
+<button class="chip">Écris un poème sur Goma</button>
+<button class="chip">Explique-moi l'IA simplement</button>
 </div>
-
+</div>
+<div id="messages"></div>
+</div>
+<footer>
+<div id="preview"><img id="previewImg"><button id="removeImg">×</button></div>
+<div class="bar">
+<button id="plus">+</button>
+<textarea id="input" rows="1" placeholder="Écris ton message..."></textarea>
+<button id="mic">🎤</button>
+<button id="send">↑</button>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+</footer>
 <script>
-const API_URL =
-"https://holly-ai-brain2.hollychriststudio.workers.dev/";
-
-const input = document.getElementById("input");
-const send = document.getElementById("send");
-const messages = document.getElementById("messages");
-const welcome = document.getElementById("welcome");
-const chat = document.getElementById("chat");
-
-let history = [];
-let busy = false;
-function formatText(t) {
-  return t
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/^### (.*)$/gm, "<h3>$1</h3>")
-    .replace(/^## (.*)$/gm, "<h2>$1</h2>")
-    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-    .replace(/\n/g, "<br>");
-}
-function addMessage(text, role) {
-  welcome.style.display = "none";
-
-  const row = document.createElement("div");
-  row.className = "message " + role;
-
-  if (role === "model") {
-    const avatar = document.createElement("div");
-    avatar.className = "avatar";
-    avatar.textContent = "H";
-    row.appendChild(avatar);
-  }
-
-  const bubble = document.createElement("div");
-  bubble.className = "bubble";
-  bubble.innerHTML= formatText(text);
-
-  row.appendChild(bubble);
-
-  messages.appendChild(row);
-  chat.scrollTop = chat.scrollHeight;
-
-  return bubble;
-}
-
-async function sendMessage() {
-  const message = input.value.trim();
-
-  if (!message || busy) return;
-
-  busy = true;
-  send.disabled = true;
-
-  input.value = "";
-  input.style.height = "auto";
-
-  addMessage(message, "user");
-
-  const previousHistory = [...history];
-
-  const loading = addMessage("HOLLY AI réfléchit...", "model");
-  loading.classList.add("typing");
-
-  try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: message,
-        history: previousHistory
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || !data.answer) {
-      throw new Error(data.details || data.error || "Erreur de connexion.");
-    }
-
-    loading.innerHTML= formatText(data.answer);
-    loading.classList.remove("typing");
-if (data.image) {
-  loading.innerHTML += '<br><img src="' + data.image + '" style="max-width:100%;border-radius:12px;margin-top:8px">';
-  }
-    history.push(
-      { role: "user", text: message },
-      { role: "model", text: data.answer }
-    );
-
-    if (history.length > 20) {
-      history = history.slice(-20);
-    }
-
-  } catch (error) {
-    loading.textContent =
-      "Impossible de contacter HOLLY AI : " + error.message;
-    loading.classList.remove("typing");
-  }
-
-  busy = false;
-  send.disabled = false;
-  chat.scrollTop = chat.scrollHeight;
-  input.focus();
-}
-
-send.addEventListener("click", sendMessage);
-
-input.addEventListener("keydown", event => {
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    sendMessage();
-  }
-});
-
-input.addEventListener("input", () => {
-  input.style.height = "auto";
-  input.style.height = Math.min(input.scrollHeight, 120) + "px";
-});
-
-document.getElementById("newChat").addEventListener("click", () => {
-  history = [];
-  messages.innerHTML = "";
-  welcome.style.display = "block";
-  input.value = "";
-  input.focus();
-});
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js");
+const API_URL="https://holly-ai-brain2.hollychriststudio.workers.dev/";
+const input=document.getElementById("input"),send=document.getElementById("send"),messages=document.getElementById("messages"),welcome=document.getElementById("welcome"),chat=document.getElementById("chat"),file=document.getElementById("file"),preview=document.getElementById("preview"),previewImg=document.getElementById("previewImg");
+let history=[],busy=false,imageData=null,imageType=null;
+function fmt(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>")}
+function addMsg(text,cls){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=fmt(text);messages.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{input.value=c.textContent;sendMsg()});
+document.getElementById("newChat").onclick=()=>{messages.innerHTML="";history=[];welcome.style.display="block"};
+document.getElementById("plus").onclick=()=>file.click();
+file.onchange=()=>{const f=file.files[0];if(!f)return;imageType=f.type;const r=new FileReader();r.onload=()=>{imageData=r.result.split(",")[1];previewImg.src=r.result;preview.style.display="block"};r.readAsDataURL(f)};
+document.getElementById("removeImg").onclick=()=>{imageData=null;file.value="";preview.style.display="none"};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+document.getElementById("mic").onclick=()=>{if(!SR){alert("Micro non disponible sur ce navigateur");return}const rec=new SR();rec.lang="fr-FR";rec.onresult=e=>{input.value=e.results[0][0].transcript};rec.start()};
+input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,110)+"px"});
+input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMsg()}});
+send.onclick=sendMsg;
+async function sendMsg(){
+const message=input.value.trim();if((!message&&!imageData)||busy)return;busy=true;welcome.style.display="none";
+const userDiv=addMsg(message||"Regarde cette image","user");
+if(imageData){const im=document.createElement("img");im.src=previewImg.src;userDiv.appendChild(im)}
+const sentImage=imageData,sentType=imageType;
+input.value="";input.style.height="auto";imageData=null;file.value="";preview.style.display="none";
+const loading=addMsg("Holly réfléchit...","ai typing");
+try{
+const previousHistory=history.slice(-10);
+const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:message||"Décris cette image en détail",history:previousHistory,image:sentImage,imageType:sentType})});
+const data=await response.json();
+if(!response.ok||!data.answer)throw new Error(data.details||data.error||"Erreur de connexion.");
+loading.innerHTML=fmt(data.answer);loading.classList.remove("typing");
+if(data.image){loading.innerHTML+='<br><img src="'+data.image+'"><a class="dl" href="'+data.image+'" download="holly-image.jpg">⬇ Télécharger</a>'}
+history.push({role:"user",text:message},{role:"model",text:data.answer});
+}catch(e){loading.textContent="Désolée Boss, erreur : "+e.message;loading.classList.remove("typing")}
+busy=false;chat.scrollTop=chat.scrollHeight;
 }
 </script>
 </body>
