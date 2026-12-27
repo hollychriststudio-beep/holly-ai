@@ -1,0 +1,18 @@
+{
+  "name": "Holly AI",
+  "short_name": "Holly AI",
+  "description": "L'assistant intelligent congolais, par Hollychrist, Bunia",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#061a4d",
+  "theme_color": "#061a4d",
+  "icons": [
+    {
+      "src": "IMG-20261227-WA5560.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
