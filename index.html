@@ -377,7 +377,7 @@ async function sendMessage() {
       throw new Error(data.details || data.error || "Erreur de connexion.");
     }
 
-    loading.textContent = data.answer;
+    loading.innerHTML= formatText(data.answer);
     loading.classList.remove("typing");
 
     history.push(
