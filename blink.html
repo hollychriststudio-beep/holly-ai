@@ -11,7 +11,7 @@ body{background:#000;color:#fff;height:100dvh;overflow:hidden}
 #feed::-webkit-scrollbar{display:none}
 .post{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;background:#111}
 .post video{width:100%;height:100%;object-fit:cover;display:block}
-.shade{position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.75));pointer-events:none}
+.shade{position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.78));pointer-events:none}
 .top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:22px;padding:16px;font-weight:700;text-shadow:0 2px 8px #000}
 .top .active{border-bottom:3px solid #22d3ee;padding-bottom:4px}
 .top .logo{position:absolute;left:16px;font-size:22px;font-weight:900}
@@ -22,16 +22,23 @@ body{background:#000;color:#fff;height:100dvh;overflow:hidden}
 .actions .liked{color:#f43f5e}
 .actions .coin{color:#facc15;box-shadow:0 0 18px rgba(250,204,21,.8)}
 .info{position:absolute;left:14px;right:84px;bottom:92px;z-index:5;text-shadow:0 2px 8px #000}
-.info b{font-size:17px}
-.info p{margin:6px 0;line-height:1.4;font-size:14px}
+.info b{font-size:17px}.info p{margin:6px 0;line-height:1.4;font-size:14px}
 .sound{font-size:13px;color:#e5e7eb}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(0,0,0,.92);border-top:1px solid #222;display:flex;justify-content:space-around;align-items:center;padding:10px 4px 14px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:15;background:rgba(0,0,0,.94);border-top:1px solid #222;display:flex;justify-content:space-around;align-items:center;padding:10px 4px 14px}
 nav button{background:none;border:none;color:#aaa;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav button i{font-style:normal;font-size:22px}
 nav .active{color:#fff}
 #create{background:linear-gradient(135deg,#22d3ee,#8b5cf6);color:#fff;width:54px;height:38px;border-radius:13px;font-size:28px;font-weight:800;box-shadow:0 0 20px rgba(139,92,246,.8)}
-#toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#151515;border:1px solid #333;color:#fff;padding:11px 18px;border-radius:22px;display:none;z-index:30;white-space:nowrap}
-#comments{position:fixed;left:0;right:0;bottom:0;height:55dvh;background:#111;z-index:20;border-radius:24px 24px 0 0;padding:18px;display:none;flex-direction:column}
+#toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#151515;border:1px solid #333;color:#fff;padding:11px 18px;border-radius:22px;display:none;z-index:40;white-space:nowrap}
+.sheet{position:fixed;inset:0;background:#050505;z-index:25;display:none;flex-direction:column;overflow-y:auto;padding-bottom:90px}
+.sheetHead{display:flex;align-items:center;justify-content:space-between;padding:16px;font-size:18px;font-weight:800}
+.sheetHead button{background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+#publishPreview{width:100%;height:42dvh;object-fit:cover;background:#111}
+.field{margin:14px 16px 0}
+.field label{color:#888;font-size:13px;font-weight:700}
+.field input,.field textarea{width:100%;margin-top:7px;background:#151515;border:1px solid #2a2a2a;border-radius:15px;padding:14px;color:#fff;font-size:15px;outline:none}
+.primary{margin:20px 16px 0;width:calc(100% - 32px);padding:16px;border:none;border-radius:17px;background:linear-gradient(135deg,#22d3ee,#8b5cf6);color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+#comments{position:fixed;left:0;right:0;bottom:0;height:55dvh;background:#111;z-index:30;border-radius:24px 24px 0 0;padding:18px;display:none;flex-direction:column}
 #comments h3{text-align:center;margin-bottom:14px}
 #commentList{flex:1;overflow-y:auto}
 .comment{margin-bottom:13px;font-size:14px;line-height:1.4}
@@ -39,6 +46,16 @@ nav .active{color:#fff}
 .commentBar{display:flex;gap:8px}
 .commentBar input{flex:1;background:#222;border:none;border-radius:22px;padding:13px;color:#fff;outline:none;font-size:15px}
 .commentBar button{background:linear-gradient(135deg,#22d3ee,#8b5cf6);border:none;color:#fff;border-radius:22px;padding:0 18px;font-weight:800}
+.avatar{width:96px;height:96px;border-radius:50%;margin:8px auto;background:linear-gradient(135deg,#22d3ee,#8b5cf6,#ec4899);display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;box-shadow:0 0 28px rgba(139,92,246,.65)}
+.center{text-align:center}
+#profileName{font-size:22px}
+#profileBio{color:#aaa;margin:7px 30px;line-height:1.45}
+.stats{display:flex;justify-content:center;gap:42px;margin:20px 0;text-align:center}
+.stats b{font-size:19px;display:block}
+.stats span{color:#888;font-size:13px}
+#myGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:14px}
+#myGrid video{width:100%;height:170px;object-fit:cover;background:#111}
+.empty{grid-column:1/4;text-align:center;color:#777;padding:34px}
 </style>
 </head>
 <body>
@@ -52,6 +69,31 @@ nav .active{color:#fff}
 <div id="feed"></div>
 <div id="toast"></div>
 
+<div id="publish" class="sheet">
+<div class="sheetHead"><button onclick="closeSheet('publish')">✕</button>Publier sur Blink<span></span></div>
+<video id="publishPreview" loop muted playsinline></video>
+<div class="field"><label>Ton nom d'utilisateur</label><input id="pubUser" placeholder="@hollychrist"></div>
+<div class="field"><label>Légende</label><textarea id="pubCaption" rows="3" placeholder="Écris ta légende #Blink #RDC"></textarea></div>
+<button class="primary" onclick="confirmPublish()">Publier maintenant</button>
+</div>
+
+<div id="profile" class="sheet">
+<div class="sheetHead"><span></span>Profil<button onclick="closeSheet('profile')">✕</button></div>
+<div class="avatar" id="avatar">H</div>
+<div class="center"><b id="profileName">@hollychrist</b>
+<p id="profileBio">Créateur de Blink et HOLLY AI. Bunia, RDC.</p></div>
+<div class="stats">
+<div><b>0</b><span>Suivis</span></div>
+<div><b>1</b><span>Abonnés</span></div>
+<div><b id="likeTotal">0</b><span>J'aime</span></div>
+</div>
+<div class="field"><label>Nom d'utilisateur</label><input id="editUser"></div>
+<div class="field"><label>Bio</label><textarea id="editBio" rows="2"></textarea></div>
+<button class="primary" onclick="saveProfile()">Enregistrer le profil</button>
+<h3 style="margin:24px 16px 0">Mes vidéos</h3>
+<div id="myGrid"></div>
+</div>
+
 <div id="comments">
 <h3>Commentaires <span style="float:right;cursor:pointer" onclick="closeComments()">✕</span></h3>
 <div id="commentList"></div>
@@ -62,15 +104,19 @@ nav .active{color:#fff}
 </div>
 
 <nav>
-<button class="active" onclick="toast('Accueil')"><i>⌂</i>Home</button>
+<button class="active" onclick="goHome()"><i>⌂</i>Home</button>
 <button onclick="toast('Flash bientôt')"><i>⚡</i>Flash</button>
 <button id="create" onclick="document.getElementById('file').click()">+</button>
 <button onclick="toast('Inbox bientôt')"><i>✉</i>Inbox</button>
-<button onclick="toast('Profil bientôt')"><i>◉</i>Profile</button>
+<button onclick="openProfile()"><i>◉</i>Profile</button>
 </nav>
-<input type="file" id="file" accept="video/*" hidden onchange="publish(this)">
+<input type="file" id="file" accept="video/*" hidden onchange="chooseVideo(this)">
 
 <script>
+var profile={user:"@hollychrist",bio:"Créateur de Blink et HOLLY AI. Bunia, RDC."};
+try{profile=JSON.parse(localStorage.getItem("blink_profile"))||profile}catch(e){}
+var myVideos=[];
+var pendingUrl=null;
 var videos=[
 {src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",user:"@hollychrist",caption:"Bienvenue sur Blink, la première vidéo officielle #Blink #RDC",sound:"Son original - Hollychrist",likes:248600,comments:12400},
 {src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",user:"@creator",caption:"Short video. Real energy. #BlinkDance #Congo",sound:"AfroBeat Vibes - DJ Holly",likes:98600,comments:3200},
@@ -78,21 +124,15 @@ var videos=[
 {src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",user:"@holly.ai",caption:"HOLLY AI 2.0 bientôt dans Blink #HollyAI",sound:"Hollychrist Technology",likes:120400,comments:5600}
 ];
 var feed=document.getElementById("feed");
-var currentComments=[
-"@fan : Blink va cartonner en RDC",
-"@creator2 : Le design est propre",
-"@bunia : Fier de Bunia"
-];
+var currentComments=["@fan : Blink va cartonner en RDC","@creator2 : Le design est propre","@bunia : Fier de Bunia"];
 
-function fmt(n){
-if(n>=1000)return (n/1000).toFixed(1).replace(".0","")+"K";
-return n;
-}
-function toast(m){
-var t=document.getElementById("toast");
-t.textContent=m;t.style.display="block";
-setTimeout(function(){t.style.display="none"},1600);
-}
+function el(id){return document.getElementById(id)}
+function fmt(n){if(n>=1000)return (n/1000).toFixed(1).replace(".0","")+"K";return n}
+function toast(m){var t=el("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1600)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function closeSheet(id){el(id).style.display="none";el("publishPreview").pause()}
+function goHome(){closeSheet("profile");closeSheet("publish");feed.scrollTo({top:0,behavior:"smooth"})}
+
 function makePost(v){
 var post=document.createElement("section");post.className="post";
 post.innerHTML=
@@ -104,16 +144,12 @@ post.innerHTML=
 '<div><button onclick="shareBlink()">↗</button><br><small>Partager</small></div>'+
 '<div><button class="coin" onclick="toast(\'Blink Coin bientôt\')">◉</button><br><small>Gift</small></div>'+
 '</div>'+
-'<div class="info"><b>'+v.user+'</b><p>'+v.caption+'</p><div class="sound">♪ '+v.sound+'</div></div>';
+'<div class="info"><b>'+esc(v.user)+'</b><p>'+esc(v.caption)+'</p><div class="sound">♪ '+esc(v.sound)+'</div></div>';
 var video=post.querySelector("video");
-video.onclick=function(){
-video.muted=!video.muted;
-toast(video.muted?"Son coupé":"Son activé");
-};
+video.onclick=function(){video.muted=!video.muted;toast(video.muted?"Son coupé":"Son activé")};
 var liked=false;
 post.querySelector(".likeBtn").onclick=function(){
-liked=!liked;
-this.classList.toggle("liked",liked);
+liked=!liked;this.classList.toggle("liked",liked);
 post.querySelector(".likeCount").textContent=fmt(v.likes+(liked?1:0));
 };
 return post;
@@ -123,48 +159,82 @@ for(var i=0;i<videos.length;i++)feed.appendChild(makePost(videos[i]));
 var observer=new IntersectionObserver(function(entries){
 entries.forEach(function(e){
 var video=e.target.querySelector("video");
-if(e.isIntersecting&&e.intersectionRatio>0.6){
-video.play().catch(function(){});
-}else{
-video.pause();
-}
+if(e.isIntersecting&&e.intersectionRatio>0.6)video.play().catch(function(){});
+else video.pause();
 });
 },{threshold:[0.6]});
-function observeAll(){
 document.querySelectorAll(".post").forEach(function(p){observer.observe(p)});
-}
-observeAll();
 
-function publish(input){
+function chooseVideo(input){
 var f=input.files[0];if(!f)return;
-var url=URL.createObjectURL(f);
-var post=makePost({src:url,user:"@moi",caption:"Ma première vidéo Blink",sound:"Son original - Moi",likes:0,comments:0});
-feed.prepend(post);
-observer.observe(post);
+pendingUrl=URL.createObjectURL(f);
+el("publishPreview").src=pendingUrl;
+el("publishPreview").play().catch(function(){});
+el("pubUser").value=profile.user;
+el("pubCaption").value="";
+el("publish").style.display="flex";
+input.value="";
+}
+function confirmPublish(){
+if(!pendingUrl)return;
+var user=el("pubUser").value.trim()||profile.user;
+if(user[0]!=="@")user="@"+user;
+var caption=el("pubCaption").value.trim()||"Ma vidéo Blink #Blink";
+var post=makePost({src:pendingUrl,user:user,caption:caption,sound:"Son original - "+user,likes:0,comments:0});
+feed.prepend(post);observer.observe(post);
+myVideos.unshift(pendingUrl);
+pendingUrl=null;
+closeSheet("publish");
 feed.scrollTo({top:0,behavior:"smooth"});
-toast("Vidéo publiée sur ton feed");
+toast("Publié sur Blink");
+}
+function openProfile(){
+el("profileName").textContent=profile.user;
+el("profileBio").textContent=profile.bio;
+el("avatar").textContent=profile.user.replace("@","").charAt(0).toUpperCase()||"H";
+el("editUser").value=profile.user;
+el("editBio").value=profile.bio;
+var grid=el("myGrid");
+if(myVideos.length){
+grid.innerHTML="";
+myVideos.forEach(function(src){
+var v=document.createElement("video");
+v.src=src;v.muted=true;v.playsInline=true;
+v.onclick=function(){closeSheet("profile");feed.scrollTo({top:0,behavior:"smooth"})};
+grid.appendChild(v);
+});
+}else{
+grid.innerHTML='<div class="empty">Aucune vidéo publiée pour le moment.<br>Appuie sur + pour commencer.</div>';
+}
+el("profile").style.display="flex";
+}
+function saveProfile(){
+var user=el("editUser").value.trim()||"@hollychrist";
+if(user[0]!=="@")user="@"+user;
+profile.user=user;
+profile.bio=el("editBio").value.trim();
+localStorage.setItem("blink_profile",JSON.stringify(profile));
+openProfile();
+toast("Profil enregistré");
 }
 function shareBlink(){
-if(navigator.share){navigator.share({title:"Blink",text:"Regarde ça sur Blink",url:location.href})}
+if(navigator.share)navigator.share({title:"Blink",text:"Regarde ça sur Blink",url:location.href});
 else toast("Lien prêt à partager");
 }
-function openComments(){
-renderComments();
-document.getElementById("comments").style.display="flex";
-}
-function closeComments(){document.getElementById("comments").style.display="none"}
+function openComments(){renderComments();el("comments").style.display="flex"}
+function closeComments(){el("comments").style.display="none"}
 function renderComments(){
 var html="";
 for(var i=0;i<currentComments.length;i++){
 var parts=currentComments[i].split(" : ");
-html+='<div class="comment"><b>'+parts[0]+'</b> '+parts.slice(1).join(" : ")+'</div>';
+html+='<div class="comment"><b>'+esc(parts[0])+'</b> '+esc(parts.slice(1).join(" : "))+'</div>';
 }
-document.getElementById("commentList").innerHTML=html;
+el("commentList").innerHTML=html;
 }
 function sendComment(){
-var input=document.getElementById("commentInput");
+var input=el("commentInput");
 if(!input.value.trim())return;
-currentComments.push("@moi : "+input.value.trim());
+currentComments.push(profile.user+" : "+input.value.trim());
 input.value="";renderComments();
 }
 </script>
