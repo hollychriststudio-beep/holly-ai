@@ -9,24 +9,41 @@
 body{background:#000;color:#fff;height:100dvh;overflow:hidden}
 #feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
 #feed::-webkit-scrollbar{display:none}
-.post{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;background:#111}
+.post{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;background:#0a0a0a}
 .post video{width:100%;height:100%;object-fit:cover;display:block}
-.shade{position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.78));pointer-events:none}
-.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:22px;padding:16px;font-weight:700;text-shadow:0 2px 8px #000}
+.shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),transparent 25%,transparent 55%,rgba(0,0,0,.8));pointer-events:none}
+.loader{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:#22d3ee;border-right-color:#8b5cf6;animation:spin .8s linear infinite;z-index:4}
+@keyframes spin{to{transform:rotate(360deg)}}
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:24px;padding:16px;font-weight:700;text-shadow:0 2px 8px #000}
 .top .active{border-bottom:3px solid #22d3ee;padding-bottom:4px}
 .top .logo{position:absolute;left:16px;font-size:22px;font-weight:900}
 .top .logo span{color:#22d3ee}
-.actions{position:absolute;right:12px;bottom:105px;display:flex;flex-direction:column;gap:18px;align-items:center;z-index:5}
-.actions button{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);color:#fff;width:52px;height:52px;border-radius:50%;font-size:24px;cursor:pointer}
+.topIcons{position:absolute;right:16px;display:flex;gap:16px}
+.topIcons button{background:none;border:none;color:#fff;cursor:pointer}
+.topIcons svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round}
+.actions{position:absolute;right:10px;bottom:100px;display:flex;flex-direction:column;gap:20px;align-items:center;z-index:5;text-align:center}
+.actions button{background:none;border:none;color:#fff;cursor:pointer;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
+.actions svg{width:36px;height:36px;stroke:#fff;fill:rgba(255,255,255,.12);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .actions small{font-size:12px;font-weight:700;text-shadow:0 2px 6px #000}
-.actions .liked{color:#f43f5e}
-.actions .coin{color:#facc15;box-shadow:0 0 18px rgba(250,204,21,.8)}
-.info{position:absolute;left:14px;right:84px;bottom:92px;z-index:5;text-shadow:0 2px 8px #000}
-.info b{font-size:17px}.info p{margin:6px 0;line-height:1.4;font-size:14px}
-.sound{font-size:13px;color:#e5e7eb}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:15;background:rgba(0,0,0,.94);border-top:1px solid #222;display:flex;justify-content:space-around;align-items:center;padding:10px 4px 14px}
-nav button{background:none;border:none;color:#aaa;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav button i{font-style:normal;font-size:22px}
+.actions .liked svg{fill:#f43f5e;stroke:#f43f5e}
+.actions .coin svg{stroke:#facc15;fill:rgba(250,204,21,.2);filter:drop-shadow(0 0 8px rgba(250,204,21,.9))}
+.creatorAvatar{position:relative;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#8b5cf6);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900}
+.followBtn{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);width:21px;height:21px;border-radius:50%;background:#f43f5e;color:#fff;font-size:16px;font-weight:900;line-height:21px;border:none;cursor:pointer}
+.followBtn.following{background:#fff;color:#f43f5e}
+.info{position:absolute;left:14px;right:82px;bottom:88px;z-index:5;text-shadow:0 2px 8px #000}
+.info b{font-size:17px}
+.verified{display:inline-flex;width:17px;height:17px;border-radius:50%;background:#22d3ee;color:#000;font-size:11px;font-weight:900;align-items:center;justify-content:center;vertical-align:-2px;margin-left:5px}
+.info p{margin:7px 0;line-height:1.45;font-size:14px}
+.tag{color:#22d3ee;font-weight:700}
+.soundRow{display:flex;align-items:center;gap:8px;font-size:13px}
+.disc{width:28px;height:28px;flex:none;border-radius:50%;background:radial-gradient(circle,#22d3ee 0 22%,#111 24% 65%,#8b5cf6 67% 100%);animation:spin 3s linear infinite;border:2px solid rgba(255,255,255,.5)}
+.progress{position:absolute;left:0;right:0;bottom:72px;height:3px;background:rgba(255,255,255,.25);z-index:6}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#8b5cf6)}
+.burst{position:absolute;z-index:7;pointer-events:none;font-size:96px;color:#f43f5e;transform:translate(-50%,-50%) scale(.4);opacity:0;transition:.45s;text-shadow:0 8px 30px rgba(244,63,94,.8)}
+.burst.show{transform:translate(-50%,-60%) scale(1.15) rotate(-8deg);opacity:1}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:15;background:rgba(0,0,0,.96);border-top:1px solid #1f1f1f;display:flex;justify-content:space-around;align-items:center;padding:9px 4px 13px}
+nav button{background:none;border:none;color:#9ca3af;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav .active{color:#fff}
 #create{background:linear-gradient(135deg,#22d3ee,#8b5cf6);color:#fff;width:54px;height:38px;border-radius:13px;font-size:28px;font-weight:800;box-shadow:0 0 20px rgba(139,92,246,.8)}
 #toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#151515;border:1px solid #333;color:#fff;padding:11px 18px;border-radius:22px;display:none;z-index:40;white-space:nowrap}
@@ -38,6 +55,8 @@ nav .active{color:#fff}
 .field label{color:#888;font-size:13px;font-weight:700}
 .field input,.field textarea{width:100%;margin-top:7px;background:#151515;border:1px solid #2a2a2a;border-radius:15px;padding:14px;color:#fff;font-size:15px;outline:none}
 .primary{margin:20px 16px 0;width:calc(100% - 32px);padding:16px;border:none;border-radius:17px;background:linear-gradient(135deg,#22d3ee,#8b5cf6);color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+.ghost{margin:18px auto 0;display:block;padding:12px 34px;border-radius:14px;background:#1a1a1a;border:1px solid #333;color:#fff;font-weight:800;cursor:pointer}
+#editBox{display:none}
 #comments{position:fixed;left:0;right:0;bottom:0;height:55dvh;background:#111;z-index:30;border-radius:24px 24px 0 0;padding:18px;display:none;flex-direction:column}
 #comments h3{text-align:center;margin-bottom:14px}
 #commentList{flex:1;overflow-y:auto}
@@ -46,16 +65,21 @@ nav .active{color:#fff}
 .commentBar{display:flex;gap:8px}
 .commentBar input{flex:1;background:#222;border:none;border-radius:22px;padding:13px;color:#fff;outline:none;font-size:15px}
 .commentBar button{background:linear-gradient(135deg,#22d3ee,#8b5cf6);border:none;color:#fff;border-radius:22px;padding:0 18px;font-weight:800}
-.avatar{width:96px;height:96px;border-radius:50%;margin:8px auto;background:linear-gradient(135deg,#22d3ee,#8b5cf6,#ec4899);display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;box-shadow:0 0 28px rgba(139,92,246,.65)}
+.avatar{align-self:center;flex:none;width:96px;height:96px;border-radius:50%;margin:8px auto;background:linear-gradient(135deg,#22d3ee,#8b5cf6,#ec4899);display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;box-shadow:0 0 28px rgba(139,92,246,.65)}
 .center{text-align:center}
 #profileName{font-size:22px}
 #profileBio{color:#aaa;margin:7px 30px;line-height:1.45}
-.stats{display:flex;justify-content:center;gap:42px;margin:20px 0;text-align:center}
+.stats{display:flex;justify-content:center;gap:42px;margin:20px 0 4px;text-align:center}
 .stats b{font-size:19px;display:block}
 .stats span{color:#888;font-size:13px}
-#myGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:14px}
-#myGrid video{width:100%;height:170px;object-fit:cover;background:#111}
-.empty{grid-column:1/4;text-align:center;color:#777;padding:34px}
+.tabs{display:flex;margin-top:22px;border-bottom:1px solid #222}
+.tabs button{flex:1;background:none;border:none;color:#888;padding:13px;font-size:15px;font-weight:800;cursor:pointer}
+.tabs button.active{color:#fff;border-bottom:3px solid #22d3ee}
+#myGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px}
+.thumb{position:relative}
+.thumb video{width:100%;height:175px;object-fit:cover;background:#111;display:block}
+.thumb span{position:absolute;left:7px;bottom:7px;font-size:12px;font-weight:800;text-shadow:0 2px 6px #000}
+.empty{grid-column:1/4;text-align:center;color:#777;padding:34px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -64,6 +88,10 @@ nav .active{color:#fff}
 <div class="logo">Blink<span>.</span></div>
 <div>Suivis</div>
 <div class="active">Pour toi</div>
+<div class="topIcons">
+<button onclick="toast('LIVE bientôt')"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10l7-3v10l-7-3"/></svg></button>
+<button onclick="toast('Recherche bientôt')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+</div>
 </div>
 
 <div id="feed"></div>
@@ -72,7 +100,7 @@ nav .active{color:#fff}
 <div id="publish" class="sheet">
 <div class="sheetHead"><button onclick="closeSheet('publish')">✕</button>Publier sur Blink<span></span></div>
 <video id="publishPreview" loop muted playsinline></video>
-<div class="field"><label>Ton nom d'utilisateur</label><input id="pubUser" placeholder="@hollychrist"></div>
+<div class="field"><label>Ton nom d'utilisateur</label><input id="pubUser"></div>
 <div class="field"><label>Légende</label><textarea id="pubCaption" rows="3" placeholder="Écris ta légende #Blink #RDC"></textarea></div>
 <button class="primary" onclick="confirmPublish()">Publier maintenant</button>
 </div>
@@ -80,17 +108,23 @@ nav .active{color:#fff}
 <div id="profile" class="sheet">
 <div class="sheetHead"><span></span>Profil<button onclick="closeSheet('profile')">✕</button></div>
 <div class="avatar" id="avatar">H</div>
-<div class="center"><b id="profileName">@hollychrist</b>
-<p id="profileBio">Créateur de Blink et HOLLY AI. Bunia, RDC.</p></div>
+<div class="center"><b id="profileName">@hollychrist</b><span class="verified">✓</span>
+<p id="profileBio"></p></div>
 <div class="stats">
 <div><b>0</b><span>Suivis</span></div>
 <div><b>1</b><span>Abonnés</span></div>
 <div><b id="likeTotal">0</b><span>J'aime</span></div>
 </div>
+<button class="ghost" onclick="toggleEdit()">Modifier le profil</button>
+<div id="editBox">
 <div class="field"><label>Nom d'utilisateur</label><input id="editUser"></div>
 <div class="field"><label>Bio</label><textarea id="editBio" rows="2"></textarea></div>
-<button class="primary" onclick="saveProfile()">Enregistrer le profil</button>
-<h3 style="margin:24px 16px 0">Mes vidéos</h3>
+<button class="primary" onclick="saveProfile()">Enregistrer</button>
+</div>
+<div class="tabs">
+<button id="tabVideos" class="active" onclick="showTab('videos')">Vidéos</button>
+<button id="tabLikes" onclick="showTab('likes')">J'aime</button>
+</div>
 <div id="myGrid"></div>
 </div>
 
@@ -104,19 +138,22 @@ nav .active{color:#fff}
 </div>
 
 <nav>
-<button class="active" onclick="goHome()"><i>⌂</i>Home</button>
-<button onclick="toast('Flash bientôt')"><i>⚡</i>Flash</button>
+<button class="active" onclick="goHome()"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Accueil</button>
+<button onclick="toast('Flash bientôt')"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>Flash</button>
 <button id="create" onclick="document.getElementById('file').click()">+</button>
-<button onclick="toast('Inbox bientôt')"><i>✉</i>Inbox</button>
-<button onclick="openProfile()"><i>◉</i>Profile</button>
+<button onclick="toast('Inbox bientôt')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>Inbox</button>
+<button onclick="openProfile()"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>Profil</button>
 </nav>
 <input type="file" id="file" accept="video/*" hidden onchange="chooseVideo(this)">
 
 <script>
+var heartSvg='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.5-10-10C.5 7 3 4 6.5 4c2 0 4 1.2 5.5 3 1.5-1.8 3.5-3 5.5-3C21 4 23.5 7 22 11c-2 4.5-10 10-10 10z"/></svg>';
+var commentSvg='<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>';
+var shareSvg='<svg viewBox="0 0 24 24"><path d="M13 5l7 6-7 6v-4C7 13 4 15 3 19c0-7 3-11 10-11V5z"/></svg>';
+var coinSvg='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.7-1-4.5-1.2-4.5.8 0 2.8 5 1.4 5 3.7 0 2-3.8 1.8-4.5.5"/></svg>';
 var profile={user:"@hollychrist",bio:"Créateur de Blink et HOLLY AI. Bunia, RDC."};
 try{profile=JSON.parse(localStorage.getItem("blink_profile"))||profile}catch(e){}
-var myVideos=[];
-var pendingUrl=null;
+var myVideos=[],likedVideos=[],pendingUrl=null,currentTab="videos";
 var videos=[
 {src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",user:"@hollychrist",caption:"Bienvenue sur Blink, la première vidéo officielle #Blink #RDC",sound:"Son original - Hollychrist",likes:248600,comments:12400},
 {src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",user:"@creator",caption:"Short video. Real energy. #BlinkDance #Congo",sound:"AfroBeat Vibes - DJ Holly",likes:98600,comments:3200},
@@ -130,27 +167,65 @@ function el(id){return document.getElementById(id)}
 function fmt(n){if(n>=1000)return (n/1000).toFixed(1).replace(".0","")+"K";return n}
 function toast(m){var t=el("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},1600)}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function captionHtml(s){return esc(s).replace(/#(\w+)/g,'<span class="tag">#$1</span>')}
 function closeSheet(id){el(id).style.display="none";el("publishPreview").pause()}
 function goHome(){closeSheet("profile");closeSheet("publish");feed.scrollTo({top:0,behavior:"smooth"})}
 
 function makePost(v){
 var post=document.createElement("section");post.className="post";
+var initial=v.user.replace("@","").charAt(0).toUpperCase();
 post.innerHTML=
 '<video src="'+v.src+'" loop muted playsinline preload="metadata"></video>'+
-'<div class="shade"></div>'+
+'<div class="loader"></div><div class="shade"></div>'+
 '<div class="actions">'+
-'<div><button class="likeBtn">♥</button><br><small class="likeCount">'+fmt(v.likes)+'</small></div>'+
-'<div><button onclick="openComments()">💬</button><br><small>'+fmt(v.comments)+'</small></div>'+
-'<div><button onclick="shareBlink()">↗</button><br><small>Partager</small></div>'+
-'<div><button class="coin" onclick="toast(\'Blink Coin bientôt\')">◉</button><br><small>Gift</small></div>'+
+'<div class="creatorAvatar">'+initial+'<button class="followBtn">+</button></div>'+
+'<div><button class="likeBtn">'+heartSvg+'</button><br><small class="likeCount">'+fmt(v.likes)+'</small></div>'+
+'<div><button onclick="openComments()">'+commentSvg+'</button><br><small>'+fmt(v.comments)+'</small></div>'+
+'<div><button onclick="shareBlink()">'+shareSvg+'</button><br><small>Partager</small></div>'+
+'<div><button class="coin" onclick="toast(\'Blink Coin bientôt\')">'+coinSvg+'</button><br><small>Gift</small></div>'+
 '</div>'+
-'<div class="info"><b>'+esc(v.user)+'</b><p>'+esc(v.caption)+'</p><div class="sound">♪ '+esc(v.sound)+'</div></div>';
+'<div class="info"><b>'+esc(v.user)+'</b><span class="verified">✓</span><p>'+captionHtml(v.caption)+'</p>'+
+'<div class="soundRow"><div class="disc"></div><span>'+esc(v.sound)+'</span></div></div>'+
+'<div class="progress"><i></i></div>';
 var video=post.querySelector("video");
-video.onclick=function(){video.muted=!video.muted;toast(video.muted?"Son coupé":"Son activé")};
-var liked=false;
-post.querySelector(".likeBtn").onclick=function(){
-liked=!liked;this.classList.toggle("liked",liked);
+var loader=post.querySelector(".loader");
+video.oncanplay=function(){loader.style.display="none"};
+video.onwaiting=function(){loader.style.display="block"};
+video.onplaying=function(){loader.style.display="none"};
+video.ontimeupdate=function(){
+if(video.duration)post.querySelector(".progress i").style.width=(video.currentTime/video.duration*100)+"%";
+};
+var liked=false,clickTimer=null;
+function setLike(state){
+liked=state;
+post.querySelector(".likeBtn").classList.toggle("liked",liked);
 post.querySelector(".likeCount").textContent=fmt(v.likes+(liked?1:0));
+if(liked&&likedVideos.indexOf(v.src)===-1)likedVideos.push(v.src);
+}
+post.querySelector(".likeBtn").onclick=function(){setLike(!liked)};
+video.onclick=function(e){
+if(clickTimer){
+clearTimeout(clickTimer);clickTimer=null;
+setLike(true);
+var burst=document.createElement("div");
+burst.className="burst";burst.textContent="♥";
+burst.style.left=e.clientX+"px";burst.style.top=e.clientY+"px";
+post.appendChild(burst);
+requestAnimationFrame(function(){burst.classList.add("show")});
+setTimeout(function(){burst.remove()},650);
+}else{
+clickTimer=setTimeout(function(){
+clickTimer=null;
+video.muted=!video.muted;
+toast(video.muted?"Son coupé":"Son activé");
+},280);
+}
+};
+var follow=post.querySelector(".followBtn");
+follow.onclick=function(){
+var on=follow.classList.toggle("following");
+follow.textContent=on?"✓":"+";
+toast(on?"Tu suis "+v.user:"Tu ne suis plus "+v.user);
 };
 return post;
 }
@@ -182,11 +257,14 @@ if(user[0]!=="@")user="@"+user;
 var caption=el("pubCaption").value.trim()||"Ma vidéo Blink #Blink";
 var post=makePost({src:pendingUrl,user:user,caption:caption,sound:"Son original - "+user,likes:0,comments:0});
 feed.prepend(post);observer.observe(post);
-myVideos.unshift(pendingUrl);
-pendingUrl=null;
-closeSheet("publish");
+myVideos.unshift({src:pendingUrl,views:Math.floor(Math.random()*900)+12});
+pendingUrl=null;closeSheet("publish");
 feed.scrollTo({top:0,behavior:"smooth"});
 toast("Publié sur Blink");
+}
+function toggleEdit(){
+var box=el("editBox");
+box.style.display=box.style.display==="block"?"none":"block";
 }
 function openProfile(){
 el("profileName").textContent=profile.user;
@@ -194,28 +272,38 @@ el("profileBio").textContent=profile.bio;
 el("avatar").textContent=profile.user.replace("@","").charAt(0).toUpperCase()||"H";
 el("editUser").value=profile.user;
 el("editBio").value=profile.bio;
-var grid=el("myGrid");
-if(myVideos.length){
-grid.innerHTML="";
-myVideos.forEach(function(src){
-var v=document.createElement("video");
-v.src=src;v.muted=true;v.playsInline=true;
-v.onclick=function(){closeSheet("profile");feed.scrollTo({top:0,behavior:"smooth"})};
-grid.appendChild(v);
-});
-}else{
-grid.innerHTML='<div class="empty">Aucune vidéo publiée pour le moment.<br>Appuie sur + pour commencer.</div>';
-}
+showTab(currentTab);
 el("profile").style.display="flex";
+}
+function showTab(tab){
+currentTab=tab;
+el("tabVideos").classList.toggle("active",tab==="videos");
+el("tabLikes").classList.toggle("active",tab==="likes");
+var grid=el("myGrid");grid.innerHTML="";
+var list=tab==="videos"?myVideos:likedVideos.map(function(src){return {src:src,views:0}});
+if(!list.length){
+grid.innerHTML='<div class="empty">'+(tab==="videos"?"Aucune vidéo publiée.<br>Appuie sur + pour commencer.":"Aucune vidéo aimée pour le moment.")+'</div>';
+return;
+}
+list.forEach(function(item){
+var thumb=document.createElement("div");thumb.className="thumb";
+var v=document.createElement("video");
+v.src=item.src;v.muted=true;v.playsInline=true;v.preload="metadata";
+thumb.appendChild(v);
+if(item.views){
+var s=document.createElement("span");s.textContent="▶ "+fmt(item.views);thumb.appendChild(s);
+}
+thumb.onclick=function(){closeSheet("profile");feed.scrollTo({top:0,behavior:"smooth"})};
+grid.appendChild(thumb);
+});
 }
 function saveProfile(){
 var user=el("editUser").value.trim()||"@hollychrist";
 if(user[0]!=="@")user="@"+user;
-profile.user=user;
-profile.bio=el("editBio").value.trim();
+profile.user=user;profile.bio=el("editBio").value.trim();
 localStorage.setItem("blink_profile",JSON.stringify(profile));
-openProfile();
-toast("Profil enregistré");
+el("editBox").style.display="none";
+openProfile();toast("Profil enregistré");
 }
 function shareBlink(){
 if(navigator.share)navigator.share({title:"Blink",text:"Regarde ça sur Blink",url:location.href});
